@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: postgres_db_1
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      # O banco inicial padrão
+      POSTGRES_DB: postgres 
+    ports:
+      - "5444:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./app/migrations/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+
+  api:
+    build: .
+    container_name: langgraph_api_1
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - URI_DATABASE=postgresql://postgres:password@db:5432/mental-health
+      - URI_DATABASE_CHECKPOINT=postgresql://postgres:password@db:5432/checkpointers
+    volumes:
+      - .:/app
+
+volumes:
+  postgres_data:
