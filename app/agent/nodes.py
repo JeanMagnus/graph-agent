@@ -1,4 +1,4 @@
-from app.core.config import model, db
+from app.core.config import model, db_bussola
 from app.agent.state import AgentState
 from app.agent.prompt import SYSTEM_PROMPT
 from app.tools.tools import tools

@@ -2,8 +2,10 @@ import pandas as pd
 import os
 from sqlalchemy import create_engine
 
+
 URI_DATABASE = os.getenv("URI_DATABASE")
 TABLE_NAME = "mental"
+
 
 # IMPORTANDO A TABELA DO CONTEUDO .CSV PARA O BANCO DE DADOS POSTGREE 
 df = pd.read_csv('docs/survey.csv')
